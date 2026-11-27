@@ -12,6 +12,9 @@
 // BLOQUE 1. EXPLORACIÓN DE LA BASE DE DATOS
 // ============================================================
 
+//la api llamada a la base de datos(mongo o postgres) para
+// que sepa que se debe mostrar en la pag
+
 // 1. Muestra todas las bases de datos disponibles.
 show dbs
 // 2. Selecciona la base de datos `tienda`.
@@ -49,46 +52,63 @@ db.productos.find({ precio: { $gt: 100 } })
 db.productos.find({ precio: { $gte: 50, $lte: 500 } })
 
 // 12. Localiza los productos que no tienen stock.
+db.productos.find({ stock: 0 })
 
 // 13. Encuentra los productos con stock superior a 10 unidades
 // y precio inferior a 100 €.
+db.productos.find({ stock: { $gt: 10 }, precio: { $lt: 100 } })
 
 // 14. Busca productos pertenecientes a las categorías
 // `audio` o `movil`.
+db.productos.find({ categoriaId: { $in: ["CAT02", "CAT03"] } })
 
 // 15. Encuentra los productos que no pertenecen
 // a la categoría `informatica`.
+db.productos.find({ categoriaId: { $ne: "CAT01" } })
 
 // 16. Busca productos que cuesten menos de 30 € o tengan
 // más de 50 unidades en stock.
+db.productos.find({ $or: [{ precio: { $lt: 30 } }, { stock: { $gt: 50 } }] })
 
 // 17. Encuentra productos cuyo precio no sea superior a 100 €.
+db.productos.find({ precio: { $lte: 100 } })
 
 // 18. Localiza todos los productos cuyo nombre contenga
 // la palabra `móvil`, sin distinguir mayúsculas de minúsculas.
+db.productos.find({
+    nombre: { $regex: "móvil", $options: "i" }
+})
 
 // BLOQUE 3. CAMPOS, TIPOS Y ORDENACIÓN
 // ============================================================
 
 // 19. Encuentra los productos que tienen el campo `descuento`.
+db.productos.find({ descuento: { $exists: true } })
 
 // 20. Busca los productos que no tienen descuento definido.
+db.productos.find({ descuento: { $exists: false } })
 
 // 21. Comprueba qué productos tienen el precio almacenado
 // como número.
+db.productos.find({ precio: { $type: "number" } })
 
 // 22. Encuentra los productos cuyo precio de venta
 // sea superior a su coste.
 
+
 // 23. Ordena los productos del más barato al más caro.
+
 
 // 24. Obtén los tres productos más caros.
 
+
 // 25. Muestra los tres productos más baratos que tengan stock.
+
 
 // 26. Implementa una paginación que muestre tres productos
 // por página, ordenados por _id.
 // Obtén las páginas 1, 2 y 3.
+
 
 // BLOQUE 4. INSERCIÓN Y ACTUALIZACIÓN
 // ============================================================
