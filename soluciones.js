@@ -42,7 +42,7 @@ db.productos.find({}, { _id: 0, nombre: 1, precio: 1 })
 // ============================================================
 
 // 9. Busca todos los productos de informática.
-db.productos.find({ categoriaId: "CAT01" }) // no muestra nada
+db.productos.find({ categoriaId: "CAT01" })
 
 // 10. Encuentra los productos cuyo precio sea superior a 100 €.
 db.productos.find({ precio: { $gt: 100 } })
@@ -83,6 +83,9 @@ db.productos.find({
 // ============================================================
 
 // 19. Encuentra los productos que tienen el campo `descuento`.
+// ($exists: true) devuelve docuemtos que tienen la clave descuentos(especifica
+// aunque sea 0 o null)
+// ($exists: false) devuelve documentos que no tienen la clave "descuentos"
 db.productos.find({ descuento: { $exists: true } })
 
 // 20. Busca los productos que no tienen descuento definido.
@@ -90,20 +93,22 @@ db.productos.find({ descuento: { $exists: false } })
 
 // 21. Comprueba qué productos tienen el precio almacenado
 // como número.
+// ($type:() comprueba el tipo de dato de un campo, en este caso "precio" y devuelve los documentos que tienen el precio como número
+// ("number") es el tipo de dato que se espera para el campo "precio"
 db.productos.find({ precio: { $type: "number" } })
 
 // 22. Encuentra los productos cuyo precio de venta
 // sea superior a su coste.
-
+db.productos.find({ $expr: { $gt: ["$precio", "$coste"] } })
 
 // 23. Ordena los productos del más barato al más caro.
-
+db.productos.find().sort({ precio: 1})
 
 // 24. Obtén los tres productos más caros.
-
+db.productos.find().sort({ precio: -1}).limit(3)
 
 // 25. Muestra los tres productos más baratos que tengan stock.
-
+db.productos.find({ stock: { $gt:0} }).sort({ precio: 1}).limit(3)
 
 // 26. Implementa una paginación que muestre tres productos
 // por página, ordenados por _id.
